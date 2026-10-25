@@ -16,3 +16,4 @@ keywords:
   - computed tomography
   - latency simulation
 # After you create the GitHub repository, add a line:  repository-code: "https://github.com/<user>/<repo>"
+repository-code: "https://github.com/Miriampally/edge-iot-ovarian-risk-scoring"
