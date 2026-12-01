@@ -102,3 +102,5 @@ All latency results are simulated. Measured inputs are the edge-pipeline timings
 Main run:
 
     python edge_experiments.py --out out/main --seed 1 --study-mb 112 --wan-mbps 21.2 --rtt-ms 49.8 --edge-infer-s 4.6 --cloud-infer-s 4.0 --slow-edge-s 10.7
+
+- v1.2: validate_mg1.py checks the queueing simulation against M/G/1 theory (results/MG1_VALIDATION.md, results/mg1_validation.csv).
