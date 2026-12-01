@@ -15,11 +15,11 @@ Every number is one of: measured, simulated, or assumed. Cloud inference time (4
 
     # E1-E5 experiments, tables (RESULTS.md) and figures
     python edge_experiments.py --study-mb 112 --wan-mbps 21.2 --rtt-ms 49.8 \
-        --edge-infer-s 6.5 --cloud-infer-s 4 --slow-edge-s 11.2 --out results_typical_112MB
+        --edge-infer-s 4.6 --cloud-infer-s 4 --slow-edge-s 10.7 --out results_typical_112MB
 
     # 200-visit run with policy check, de-identification and hash-chained audit log
     python visit_pipeline_sim.py --visits 200 --study-mb 112 --wan-mbps 21.2 --rtt-ms 49.8 \
-        --edge-infer-s 6.5 --cloud-infer-s 4
+        --edge-infer-s 4.6 --cloud-infer-s 4
 
     # Study-size analysis and the IEEE-sized figures
     python fig_size_scaling.py
@@ -29,10 +29,10 @@ All runs use a fixed seed (1), so you should obtain the same numbers as the file
 
 | Quantity (112 MB study, 21.2 Mbps, 49.8 ms round trip) | Value |
 |---|---|
-| Edge time to result, median / p95 | 7.6 s / 9.2 s |
+| Edge time to result, median / p95 | 5.7 s / 6.8 s |
 | Cloud time to result, median / p95 (200 visits) | 53.9 s / 64.2 s |
 | Uplink over 200 visits, edge / cloud | 0.4 GB / 22.4 GB (98.2% saved) |
-| Break-even uplink (cloud inference 4 s) | about 440 Mbps |
+| Break-even uplink (cloud inference 4 s) | none: the edge is faster at every uplink speed tested |
 | Audit chain | verified |
 
 ## 2. Measure the inputs on your own hardware
@@ -48,7 +48,7 @@ Example (needs the data and the pipeline environment, see sections 3 and 4):
     python measure_inputs.py --skip-network --prefix TCGA- --study-dir "<TCGA-OV folder>" \
         --pick-sizes 30,112,500,1500 --runs 3 --model "pipeline/my_pipeline.py:run_study"
 
-The reported timings used one patient per study size (30, 112, 515 and 1610 MB), three runs each, with a warm file cache.
+In v1.0 the timings used one patient per study size (30, 112, 515 and 1610 MB); v1.1 replaces them with a 30-study benchmark (benchmark_edge_timings.py): three warm runs and one cold call per study.
 
 ## 3. The risk-score pipeline (`pipeline/`)
 
