@@ -168,7 +168,7 @@ def e4_uplink(p):
 
 def e5_breakeven(p, rng):
     bws = [5, 10, 20, 50, 100, 200, 500, 1000]
-    edges = [3.4, 6.5, 11.2, 30, 50.1, 120, 300]   # first, second, third and fifth are measured
+    edges = [2.8, 4.7, 10.7, 30, 50, 120, 300]   # first three: min, median, max of the 30 measured warm study means
     grid = np.zeros((len(edges), len(bws)))
     for i, ei in enumerate(edges):
         for j, bw in enumerate(bws):

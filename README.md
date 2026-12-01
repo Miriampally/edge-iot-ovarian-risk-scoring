@@ -87,3 +87,18 @@ References for the data:
 ## Citation and licence
 
 See `CITATION.cff`. Code is released under the MIT licence (`LICENSE`).
+
+## v1.1 (December 2026)
+
+- `benchmark_edge_timings.py` and `data/edge_timings_raw.csv`: measured edge-pipeline timings (cold and warm runs) for 30 TCGA-OV studies on a CPU edge node.
+- `series_manifest_v2.py`, `data/series_manifest_v2.csv`, `data/study_manifest.csv`: per-study series sizes, giving the exact fraction of each study that a selected-series cloud upload would send.
+- `edge_experiments_ext.py`: extended analysis (X0-X6: study-size dependence, mixed-size load, sensitivity, seeds, exact upload fractions, cold start). The edge time is a log-log fit to the 30 measured studies.
+- `make_paper_figures.py`: regenerates the figures that need the measured timings.
+- `reproduce.bat`: regenerates all simulated results into `out/`; compare with `results/` (`RESULTS_main.md`, `RESULTS_ext.md`).
+- `results/` was regenerated with the new inputs. `size_scaling_table.csv` was removed; it is superseded by `x0_study_size.csv`.
+
+All latency results are simulated. Measured inputs are the edge-pipeline timings, round-trip time, uplink speed (21.2 Mbps, non-clinical network) and the study sizes. Cloud inference time (4 s) is an assumption. The risk score is an exploratory research output and is not clinically validated.
+
+Main run:
+
+    python edge_experiments.py --out out/main --seed 1 --study-mb 112 --wan-mbps 21.2 --rtt-ms 49.8 --edge-infer-s 4.6 --cloud-infer-s 4.0 --slow-edge-s 10.7

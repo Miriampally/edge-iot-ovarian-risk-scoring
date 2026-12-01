@@ -23,3 +23,5 @@ paper/
 Thumbs.db
 .vscode/
 .idea/
+
+out/
